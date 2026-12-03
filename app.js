@@ -1,0 +1,27 @@
+import { generate, isSolved, findConflicts, peers, LEVELS } from './game.js';
+const $=id=>document.getElementById(id);
+const board=$('board'), pad=$('pad'), level=$('level'), status=$('status');
+const cells=[], key='sudoku-fi-v1';let puzzle,solution,values,selected=0,marked=new Set();
+function announce(s=''){status.textContent=s}
+function save(){try{localStorage.setItem(key,JSON.stringify({puzzle,solution,values,level:level.value}))}catch{}}
+function load(){try{const s=JSON.parse(localStorage.getItem(key));if(!s||!(s.level in LEVELS)||!isSolved(s.solution)||![s.puzzle,s.values].every(a=>Array.isArray(a)&&a.length===81&&a.every(v=>Number.isInteger(v)&&v>=0&&v<=9))||s.puzzle.some((v,i)=>v&&(v!==s.solution[i]||v!==s.values[i])))return false;
+ ({puzzle,solution,values}=s);level.value=s.level;selected=Math.max(0,puzzle.indexOf(0));return true;}catch{return false}}
+function render(){
+ cells.forEach((c,i)=>{const v=values[i]; c.textContent=v||'';c.tabIndex=i===selected?0:-1; c.setAttribute('aria-selected',String(i===selected));c.setAttribute('aria-label',`Rivi ${Math.floor(i/9)+1}, sarake ${i%9+1}: ${v||'tyhjä'}${puzzle[i]?', annettu':''}`);c.classList.toggle('given',!!puzzle[i]);c.classList.toggle('peer',peers[selected].includes(i));c.classList.toggle('current',i===selected);c.classList.toggle('bad',marked.has(i))});
+}
+function focus(i,keyboard=false){selected=i;render();if(keyboard)cells[i].focus()}
+function input(n){
+ if(puzzle[selected]){announce('Annettua numeroa ei voi muuttaa.');return}
+ if(isSolved(values))return;
+ values[selected]=n;marked.clear();render();save();announce(isSolved(values)?'Ratkaistu! Hienosti tehty.':'')
+}
+function start(){({puzzle,solution}=generate(level.value));values=[...puzzle];selected=Math.max(0,puzzle.indexOf(0));marked.clear();render();save();announce('Uusi peli aloitettu.')}
+for(let r=0;r<9;r++){const line=document.createElement('div');line.className='row';line.setAttribute('role','row');board.append(line);for(let c=0;c<9;c++){const i=r*9+c,b=document.createElement('button');b.type='button';b.className='cell';b.setAttribute('role','gridcell');b.addEventListener('click',()=>focus(i));cells.push(b);line.append(b)}}
+for(let n=1;n<10;n++){const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>input(n);pad.append(b)}
+board.addEventListener('keydown',e=>{const dirs={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]};if(dirs[e.key]){e.preventDefault();const [dr,dc]=dirs[e.key],r=Math.floor(selected/9)+dr,c=selected%9+dc;if(r>=0&&r<9&&c>=0&&c<9)focus(r*9+c,true)}else if(/^[1-9]$/.test(e.key)){e.preventDefault();input(Number(e.key))}else if(['Backspace','Delete','0'].includes(e.key)){e.preventDefault();input(0)}});
+$('new').onclick=start;
+$('erase').onclick=()=>input(0);
+$('hint').onclick=()=>{if(isSolved(values)){announce('Pulma on jo ratkaistu.');return}if(puzzle[selected]||values[selected]===solution[selected]){const i=values.findIndex((v,i)=>v!==solution[i]);if(i>=0)focus(i)}input(solution[selected]);if(!isSolved(values))announce('Yksi ruutu täytetty.');};
+$('check').onclick=()=>{if(isSolved(values)){announce('Ratkaistu! Hienosti tehty.');return}const conflicts=findConflicts(values);marked=new Set(conflicts);render();announce(conflicts.length?'Korostetuissa ruuduissa on toistuvia numeroita.':values.includes(0)?'Ei toistuvia numeroita. Pulma on vielä kesken.':'Tarkista numerot.')};
+level.addEventListener('change',()=>announce('Valittu vaikeus otetaan käyttöön, kun painat Uusi peli.'));
+if(load()){render();if(isSolved(values))announce('Ratkaistu! Hienosti tehty.')}else start();

@@ -1,0 +1,4 @@
+import http from 'node:http';
+import fs from 'node:fs/promises';
+const types={'/':['index.html','text/html'],'/style.css':['style.css','text/css'],'/app.js':['app.js','text/javascript'],'/game.js':['game.js','text/javascript']};
+http.createServer(async(req,res)=>{const [file,type]=types[new URL(req.url,'http://127.0.0.1').pathname]??[];if(!file){res.writeHead(404).end();return}try{res.writeHead(200,{'Content-Type':type+'; charset=utf-8'}).end(await fs.readFile(new URL(file,import.meta.url)))}catch{res.end()}}).listen(Number(process.env.PORT??3000),'127.0.0.1',()=>console.log('Sudoku: http://127.0.0.1:'+(process.env.PORT??3000)));

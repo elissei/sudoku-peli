@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="fi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f3ed"><title>Sudoku • Päivän pulma</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><p class="eyebrow">YHDEKSÄN RUUTUA. YKSI RATKAISU.</p><h1>Sudoku<span>.</span></h1><p>Täytä jokainen rivi, sarake ja 3 × 3 -ruutu numeroilla 1–9.</p></header>
+<div class="layout"><section class="game" aria-label="Sudokupeli">
+<div class="toolbar"><label for="level">Vaikeus</label><select id="level"><option value="easy">Helppo</option><option value="medium">Keskitaso</option><option value="hard">Vaikea</option></select><button id="new" type="button">Uusi peli</button></div>
+<div class="board" id="board" role="grid" aria-label="Sudoku, 9 riviä ja 9 saraketta"></div>
+<div class="pad" id="pad" aria-label="Numerot"></div>
+<div class="tools"><button id="erase" type="button">Pyyhi</button><button id="hint" type="button">Vihje</button><button id="check" type="button">Tarkista</button></div>
+<p id="status" role="status" aria-live="polite"></p>
+</section><aside><h2>Oma tahti.</h2><p>Valitse ruutu ja syötä numero. Näppäimistöllä voit liikkua nuolinäppäimillä ja tyhjentää ruudun Delete-näppäimellä.</p><p>Peli tallentaa etenemisesi tässä selaimessa.</p></aside></div>
+</main><script type="module" src="app.js"></script></body></html>
