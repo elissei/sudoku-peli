@@ -1,4 +1,4 @@
-export const LEVELS = {easy:42, medium:35, hard:28, expert:25};
+export const LEVELS = {easy:42, medium:35, hard:28, expert:25, extreme:24};
 const ids = [...Array(81).keys()];
 const row = i => Math.floor(i/9), col = i => i%9, box = i => Math.floor(row(i)/3)*3 + Math.floor(col(i)/3);
 export const peers = ids.map(i => ids.filter(j => i!==j && (row(i)===row(j)||col(i)===col(j)||box(i)===box(j))));
@@ -58,7 +58,56 @@ function eliminatePairs(opts){
  }
  return false;
 }
-// Score by the strongest technique needed. Expert means all supported techniques stall.
+// An X-Wing locks one digit into a two-by-two rectangle of rows/columns.
+function eliminateXWing(opts){
+ for(const [cover,cross] of [[row,col],[col,row]]){
+  const lines=cover===row?units.slice(0,9):units.slice(9,18);
+  for(const n of digits){
+   const b=1<<n;
+   const places=lines.map(u=>u.filter(i=>opts[i]&b).map(cross));
+   for(let a=0;a<8;a++){
+    if(places[a].length!==2)continue;
+    for(let d=a+1;d<9;d++){
+     if(places[d].length!==2||places[a][0]!==places[d][0]||places[a][1]!==places[d][1])continue;
+     let changed=false;
+     for(const i of ids)if(cover(i)!==a&&cover(i)!==d&&places[a].includes(cross(i))&&(opts[i]&b)){
+      opts[i]&=~b;changed=true;
+     }
+     if(changed)return true;
+    }
+   }
+  }
+ }
+ return false;
+}
+function hasTwo(b){
+ const rest=b&(b-1);
+ return rest!==0&&!(rest&(rest-1));
+}
+// An XY-Wing's pivot must choose one of two digits; either way a wing uses
+// the third digit. A cell seeing both wings therefore cannot use that digit.
+function eliminateXYWing(opts){
+ for(const i of ids){
+  const pivot=opts[i];
+  if(!hasTwo(pivot))continue;
+  const wings=peers[i].filter(j=>hasTwo(opts[j])&&(opts[j]&pivot)&&opts[j]!==pivot);
+  for(let a=0;a<wings.length-1;a++){
+   const j=wings[a], x=opts[j]&pivot, z=opts[j]&~pivot;
+   for(let d=a+1;d<wings.length;d++){
+    const k=wings[d];
+    if((opts[k]&pivot)===x||(opts[k]&~pivot)!==z)continue;
+    let changed=false;
+    for(const l of peers[j])if(l!==i&&peers[k].includes(l)&&(opts[l]&z)){
+     opts[l]&=~z;changed=true;
+    }
+    if(changed)return true;
+   }
+  }
+ }
+ return false;
+}
+
+// Score by the strongest technique needed. Extreme means all supported techniques stall.
 export function ratePuzzle(puzzle){
  if(puzzle.length!==81||puzzle.some(v=>!Number.isInteger(v)||v<0||v>9)||findConflicts(puzzle).length)return null;
  const a=[...puzzle];
@@ -82,8 +131,9 @@ export function ratePuzzle(puzzle){
    if(hidden)break
   }
   if(hidden){place(...hidden);if(grade==='easy')grade='medium';continue}
-  if(eliminateLocked(opts)||eliminatePairs(opts)){grade='hard';continue}
-  return 'expert';
+  if(eliminateLocked(opts)||eliminatePairs(opts)){if(grade!=='expert')grade='hard';continue}
+  if(eliminateXWing(opts)||eliminateXYWing(opts)){grade='expert';continue}
+  return 'extreme';
  }
  return grade;
 }
@@ -119,7 +169,8 @@ const fallbackPuzzles={
  easy:'064000700920510080715008902107006090039000460048020100480902007571084029000100846',
  medium:'060000000920510000005008900107006000009000400048020100000902007571084029000100006',
  hard:'000090005200080070680100000308000719064000000100000000000038007407000006000050100',
- expert:'060000000020510000005000900107006000009000400048020100000902007500084029000100006'
+ expert:'060000000020510000005000900107006000009000400048020100000902007500084029000100006',
+ extreme:'060000000020510000005000900107006000009000400048020100000902007000084029000100006'
 };
 // Bound the retry loop without silently returning a puzzle of the wrong tier.
 function fallback(level,rng){

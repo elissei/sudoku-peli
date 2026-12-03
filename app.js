@@ -14,8 +14,8 @@ systemDark.addEventListener('change',renderTheme);renderTheme();
 
 const home=$('home'), game=$('game'), board=$('board'), pad=$('pad'), level=$('level'), status=$('status'), timer=$('timer');
 const cells=[], keys=[], saveKey='sudoku-fi-v1';
-const levelNames={easy:'Helppo', medium:'Keskitaso', hard:'Vaikea', expert:'Erittäin vaikea'};
-const levelNotes={easy:'Etsi ruudut, joihin sopii vain yksi numero.',medium:'Etsi myös numeron ainoa paikka riviltä, sarakkeesta tai alueelta.',hard:'Rajaa vaihtoehtoja myös ruuturyhmien avulla.',expert:'Tavallisten päättelykeinojen lisäksi tarvitaan vaativampia tekniikoita.'};
+const levelNames={easy:'Helppo', medium:'Keskitaso', hard:'Vaikea', expert:'Erittäin vaikea', extreme:'Äärimmäinen'};
+const levelNotes={easy:'Etsi ruudut, joihin sopii vain yksi numero.',medium:'Etsi myös numeron ainoa paikka riviltä, sarakkeesta tai alueelta.',hard:'Rajaa vaihtoehtoja myös ruuturyhmien avulla.',expert:'Ratkaisu vaatii pidemmälle vietyä ehdokkaiden rajaamista.',extreme:'Vaativatkin ehdokkaiden rajaukset voivat pysähtyä. Ratkaisuja on silti vain yksi.'};
 let puzzle,solution,values,selected=0,activeLevel,mistakes=0,screen='home';
 let elapsedMs=0,runningSince=null;
 

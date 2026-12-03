@@ -14,7 +14,7 @@
   --bad:#62313b; --error:#ffd0d5;
 }
 body { margin:0; color:var(--ink); min-height:100vh; background:linear-gradient(155deg,var(--top) 8%,var(--paper) 95%) }
-main { width:min(100%,40rem); margin-inline:auto; padding:clamp(3px,.8vw,8px) }
+main { width:min(100%,42.5rem); margin-inline:auto; padding:clamp(3px,.8vw,8px) clamp(2px,.55vw,6px) }
 button,select { color:inherit; font:inherit; min-height:46px; border:1px solid var(--line); background:var(--panel); border-radius:11px; padding:.45rem .8rem; touch-action:manipulation }
 button { font-weight:700; cursor:pointer }
 button:focus-visible,select:focus-visible { outline:3px solid var(--green); outline-offset:2px }
@@ -70,3 +70,5 @@ h1 { margin:.48em 0 .14em; font-size:clamp(2.15rem,9vw,3.8rem); font-weight:600;
 :root[data-theme=dark] .cell { font:400 clamp(1.35rem,8.35vw,2.95rem)/1 Roboto,system-ui,sans-serif; font-variant-numeric:tabular-nums }
 :root[data-theme=dark] .cell.current:not(.bad) { color:#f1f5ff }
 :root[data-theme=dark] .pad button { background:#24292c; border-color:#2b3034; border-radius:9px; font-size:clamp(1.4rem,7.1vw,2.3rem); font-weight:400; font-variant-numeric:tabular-nums; box-shadow:0 2px 6px #0005 }
+/* Move the playing area down on tall phones without wasting room on short screens. */
+.game > .board { margin-block-start:18px; margin-block-start:clamp(18px,calc((100svh - min(100vw,42.5rem) - 155px) * .32),112px) }

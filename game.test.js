@@ -36,3 +36,13 @@ test('all levels hold with a constant random source',()=>{
   assert(puzzle.every((x,i)=>!x||x===solution[i]));
  }
 });
+
+test('one removed clue can take a unique puzzle from expert to extreme',()=>{
+ const expert=[...'060000000020510000005000900107006000009000400048020100000902007500084029000100006'].map(Number);
+ const extreme=[...'060000000020510000005000900107006000009000400048020100000902007000084029000100006'].map(Number);
+ assert.equal(expert.filter((v,i)=>v!==extreme[i]).length,1);
+ assert.equal(countSolutions(expert),1);
+ assert.equal(countSolutions(extreme),1);
+ assert.equal(ratePuzzle(expert),'expert');
+ assert.equal(ratePuzzle(extreme),'extreme');
+});

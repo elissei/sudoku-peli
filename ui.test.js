@@ -61,6 +61,6 @@ test('views, saved progress, timer, matched digits, completed keys and three str
   ids.get('home-button').onclick();assert.equal(ids.get('continue').hidden,true);
   media.matches=true;media.changed();assert.equal(html.dataset.theme,'dark');
   ids.get('theme').onclick();assert.equal(stored.get('sudoku-theme'),'light');
-  ids.get('level').value='expert';ids.get('new').onclick();
-  assert.equal(ids.get('active-level').textContent,'Erittäin vaikea');assert.equal(ids.get('timer').textContent,'00:00');
+  ids.get('level').value='extreme';ids.get('new').onclick();
+  assert.equal(ids.get('active-level').textContent,'Äärimmäinen');assert.equal(ids.get('timer').textContent,'00:00');
 });
