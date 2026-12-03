@@ -2,7 +2,7 @@
 <html lang="fi">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f3ed"><title>Sudoku • Päivän pulma</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
-<header><p class="eyebrow">YHDEKSÄN RUUTUA. YKSI RATKAISU.</p><h1>Sudoku<span>.</span></h1><p>Täytä jokainen rivi, sarake ja 3 × 3 -ruutu numeroilla 1–9.</p></header>
+<header><div class="topline"><p class="eyebrow">YHDEKSÄN RUUTUA. YKSI RATKAISU.</p><button id="theme" class="theme" type="button" aria-pressed="false">Yötila</button></div><h1>Sudoku<span>.</span></h1><p>Täytä jokainen rivi, sarake ja 3 × 3 -ruutu numeroilla 1–9.</p></header>
 <div class="layout"><section class="game" aria-label="Sudokupeli">
 <div class="toolbar"><label for="level">Vaikeus</label><select id="level"><option value="easy">Helppo</option><option value="medium">Keskitaso</option><option value="hard">Vaikea</option></select><button id="new" type="button">Uusi peli</button></div>
 <div class="board" id="board" role="grid" aria-label="Sudoku, 9 riviä ja 9 saraketta"></div>

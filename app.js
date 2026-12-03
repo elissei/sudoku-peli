@@ -1,5 +1,16 @@
 import { generate, isSolved, findConflicts, peers, LEVELS } from './game.js';
 const $=id=>document.getElementById(id);
+const theme=$('theme'), systemDark=matchMedia('(prefers-color-scheme: dark)');
+let themeChoice;
+try { themeChoice=localStorage.getItem('sudoku-theme'); } catch {}
+function renderTheme(){
+ const dark=themeChoice==='dark'||(themeChoice!=='light'&&systemDark.matches);
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ document.querySelector('meta[name=theme-color]').content=dark?'#13221f':'#f5f3ed';
+ theme.setAttribute('aria-pressed',String(dark));
+}
+theme.onclick=()=>{themeChoice=theme.getAttribute('aria-pressed')==='true'?'light':'dark';try{localStorage.setItem('sudoku-theme',themeChoice)}catch{}renderTheme()};
+systemDark.addEventListener('change',renderTheme);renderTheme();
 const board=$('board'), pad=$('pad'), level=$('level'), status=$('status');
 const cells=[], key='sudoku-fi-v1';let puzzle,solution,values,selected=0,marked=new Set();
 function announce(s=''){status.textContent=s}
