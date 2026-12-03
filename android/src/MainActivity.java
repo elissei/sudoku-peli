@@ -27,7 +27,7 @@ public final class MainActivity extends Activity {
         setTheme(night ? android.R.style.Theme_Material_NoActionBar : android.R.style.Theme_Material_Light_NoActionBar);
         super.onCreate(state);
         FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(Color.parseColor(night ? "#13221f" : "#f5f3ed"));
+        root.setBackgroundColor(Color.parseColor(night ? "#13221f" : "#f4f5fa"));
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             if (Build.VERSION.SDK_INT >= 30) {
                 android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());

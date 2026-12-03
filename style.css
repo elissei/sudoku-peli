@@ -1,10 +1,10 @@
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 :root {
-  font: 16px/1.45 system-ui, sans-serif; color-scheme: light;
-  --paper:#f6eddf; --top:#fffdf9; --panel:#fff; --ink:#232823; --secondary:#5d5c51;
-  --green:#245a47; --on-green:#fff; --line:#c4b8a5; --strong:#625746; --given:#f5ecde;
-  --peer:#f3ebdc; --match:#f2d89e; --match-line:#876018; --selected:#dfe9d9;
+  font: 16px/1.45 Roboto, system-ui, sans-serif; color-scheme: light;
+  --paper:#f4f5fa; --top:#f4f5fa; --panel:#fff; --ink:#262a30; --secondary:#565e6c;
+  --green:#2854a8; --on-green:#fff; --line:#b4b8c2; --strong:#7a818f; --given:#fff;
+  --peer:#edf2fc; --match:#cdddfa; --match-line:#537cc6; --selected:#8eb0f5;
   --bad:#fbd8cf; --error:#8a2519;
 }
 :root[data-theme=dark] {
@@ -23,7 +23,7 @@ button:disabled { opacity:.48; cursor:default }
 .home { max-width:32rem; margin:clamp(12px,6vh,60px) auto; padding:clamp(18px,5vw,36px); border:1px solid var(--line); border-radius:22px; background:var(--panel) }
 .topline,.game-top,.game-meta { display:flex; align-items:center; justify-content:space-between; gap:8px }
 .eyebrow { color:var(--green); font-size:.72rem; font-weight:800; letter-spacing:.15em }
-h1 { margin:.48em 0 .14em; font-size:clamp(2.15rem,9vw,3.8rem); letter-spacing:-.06em; line-height:1 }
+h1 { margin:.48em 0 .14em; font-size:clamp(2.15rem,9vw,3.8rem); font-weight:600; letter-spacing:-.04em; line-height:1 }
 .sub { margin:0 0 1.6rem; color:var(--secondary) }
 .home label { display:block; font-weight:750; margin-bottom:.45rem }
 .home select { width:100%; min-height:50px }
@@ -58,3 +58,9 @@ h1 { margin:.48em 0 .14em; font-size:clamp(2.15rem,9vw,3.8rem); letter-spacing:-
 #status { min-height:1.65em; color:var(--secondary); font-weight:700; margin:.42rem 0 0 }
 #status[data-kind=bad] { color:var(--error) }
 @media (max-width:375px) { .game-top button { font-size:.84rem } .pad button { min-height:47px } .level-name { font-size:.84rem } }
+/* The day board follows the reference: white cells, cool gray lines, light numerals. */
+:root[data-theme=light] body { background:var(--paper) }
+:root[data-theme=light] .board { border-radius:0 }
+:root[data-theme=light] .cell { font:400 clamp(1.35rem,8.35vw,2.95rem)/1 Roboto,system-ui,sans-serif; font-variant-numeric:tabular-nums }
+:root[data-theme=light] .cell.given { font-weight:400 }
+:root[data-theme=light] .pad button { background:#fff; border:1px solid #eef0f4; border-radius:9px; font-size:clamp(1.4rem,7.1vw,2.3rem); font-weight:400; font-variant-numeric:tabular-nums; box-shadow:0 2px 6px #26314a20 }

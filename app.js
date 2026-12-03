@@ -6,7 +6,7 @@ try { themeChoice=localStorage.getItem('sudoku-theme'); } catch {}
 function renderTheme(){
  const dark=themeChoice==='dark'||(themeChoice!=='light'&&systemDark.matches);
  document.documentElement.dataset.theme=dark?'dark':'light';
- document.querySelector('meta[name=theme-color]').content=dark?'#182a23':'#fffdf9';
+ document.querySelector('meta[name=theme-color]').content=dark?'#182a23':'#f4f5fa';
  theme.setAttribute('aria-pressed',String(dark));
 }
 theme.onclick=()=>{themeChoice=theme.getAttribute('aria-pressed')==='true'?'light':'dark';try{localStorage.setItem('sudoku-theme',themeChoice)}catch{}renderTheme()};
