@@ -1,13 +1,32 @@
 <!doctype html>
 <html lang="fi">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fffdf9"><title>Sudoku • Päivän pulma</title><link rel="stylesheet" href="style.css"></head>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf9"><title>Sudoku</title><link rel="stylesheet" href="style.css">
+</head>
 <body><main>
-<header><div class="topline"><p class="eyebrow">YHDEKSÄN RUUTUA. YKSI RATKAISU.</p><button id="theme" class="theme" type="button" aria-pressed="false">Yötila</button></div><h1>Sudoku<span>.</span></h1><p>Täytä jokainen rivi, sarake ja 3 × 3 -ruutu numeroilla 1–9.</p></header>
-<div class="layout"><section class="game" aria-label="Sudokupeli">
-<div class="toolbar"><label for="level">Vaikeus</label><select id="level"><option value="easy">Helppo</option><option value="medium">Keskitaso</option><option value="hard">Vaikea</option></select><div class="game-time"><span>Aika</span> <span id="timer" role="timer" aria-label="Peliaika">00:00</span></div><button id="new" type="button">Uusi peli</button></div>
-<div class="board" id="board" role="grid" aria-label="Sudoku, 9 riviä ja 9 saraketta"></div>
-<div class="pad" id="pad" aria-label="Numerot"></div>
-<div class="tools"><button id="erase" type="button">Pyyhi</button><button id="hint" type="button">Vihje</button><button id="check" type="button">Tarkista</button></div>
-<p id="status" role="status" aria-live="polite"></p>
-</section><aside><h2>Oma tahti.</h2><p>Valitse ruutu ja syötä numero. Näppäimistöllä voit liikkua nuolinäppäimillä ja tyhjentää ruudun Delete-näppäimellä.</p><p>Napauta laudalla numeroa, niin kaikki samat numerot korostuvat. Ajastin pysähtyy, kun vaihdat pois pelistä.</p></aside></div>
+  <section id="home" class="home" aria-labelledby="home-title">
+    <div class="topline"><span class="eyebrow">NUMEROPELI</span><button id="theme" type="button" aria-pressed="false">Yötila</button></div>
+    <h1 id="home-title">Sudoku</h1>
+    <p class="sub">Täytä lauta numeroilla 1–9. Kolme virhettä päättää pelin.</p>
+    <label for="level">Vaikeustaso</label>
+    <select id="level"><option value="easy">Helppo</option><option value="medium">Keskitaso</option><option value="hard">Vaikea</option><option value="expert">Erittäin vaikea</option></select>
+    <p class="level-detail" id="level-detail"></p>
+    <div class="home-actions"><button class="primary" id="new" type="button">Uusi peli</button><button id="continue" type="button" hidden>Jatka peliä</button></div>
+    <div id="confirm" class="confirm" hidden>
+      <p>Uusi peli korvaa kesken olevan pelin.</p>
+      <div class="home-actions"><button class="primary" id="confirm-new" type="button">Aloita uusi peli</button><button id="cancel-new" type="button">Peruuta</button></div>
+    </div>
+  </section>
+  <section id="game" class="game" aria-label="Sudokupeli" hidden>
+    <div class="game-top">
+      <button id="home-button" type="button"><span aria-hidden="true">‹</span> Aloitus</button>
+      <span class="level-name" id="active-level"></span>
+      <span class="timer" id="timer" role="timer" aria-label="Peliaika">00:00</span>
+    </div>
+    <div class="game-meta"><span id="mistakes">Virheet 0 / 3</span><button id="erase" type="button">Pyyhi</button></div>
+    <div id="board" class="board" role="grid" aria-label="Sudoku, 9 riviä ja 9 saraketta"></div>
+    <div id="pad" class="pad" aria-label="Numerot"></div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
 </main><script type="module" src="app.js"></script></body></html>

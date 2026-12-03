@@ -1,4 +1,4 @@
-export const LEVELS = {easy:42, medium:35, hard:28};
+export const LEVELS = {easy:42, medium:35, hard:28, expert:25};
 const ids = [...Array(81).keys()];
 const row = i => Math.floor(i/9), col = i => i%9, box = i => Math.floor(row(i)/3)*3 + Math.floor(col(i)/3);
 export const peers = ids.map(i => ids.filter(j => i!==j && (row(i)===row(j)||col(i)===col(j)||box(i)===box(j))));
@@ -21,29 +21,73 @@ export function countSolutions(input, limit=2){
  visit();return n;
 }
 const units = [row,col,box].flatMap(fn=>digits.map(n=>ids.filter(i=>fn(i)===n-1)));
-// Rates valid Sudoku puzzles by the techniques needed, not their number of givens.
-// A hard puzzle is one that cannot be finished with either kind of single.
+// Locked candidates: box -> line (pointing), or line -> box (claiming).
+function eliminateLocked(opts){
+ for(let u=0;u<units.length;u++){
+  const inBox=u>=18;
+  for(const n of digits){
+   const b=1<<n, places=units[u].filter(i=>opts[i]&b);
+   if(places.length<2)continue;
+   const targets=inBox?[row(places[0]),9+col(places[0])]:[18+box(places[0])];
+   for(const v of targets){
+    if(places.every(i=>units[v].includes(i))){
+     let changed=false;
+     for(const i of units[v])if(!places.includes(i) && (opts[i]&b)){
+      opts[i]&=~b;changed=true;
+     }
+     if(changed)return true;
+    }
+   }
+  }
+ }
+ return false;
+}
+function eliminatePairs(opts){
+ for(const unit of units){
+  for(const i of unit){
+   const pair=opts[i], rest=pair&(pair-1);
+   if(!rest || (rest&(rest-1)))continue;
+   const pairCells=unit.filter(j=>opts[j]===pair);
+   if(pairCells.length!==2)continue;
+   let changed=false;
+   for(const j of unit)if(!pairCells.includes(j)&&(opts[j]&pair)){
+    opts[j]&=~pair;changed=true;
+   }
+   if(changed)return true;
+  }
+ }
+ return false;
+}
+// Score by the strongest technique needed. Expert means all supported techniques stall.
 export function ratePuzzle(puzzle){
  if(puzzle.length!==81||puzzle.some(v=>!Number.isInteger(v)||v<0||v>9)||findConflicts(puzzle).length)return null;
- const a=[...puzzle]; let usedHidden=false;
+ const a=[...puzzle];
+ const opts=ids.map(i=>a[i]?0:1022 & ~peers[i].reduce((mask,j)=>mask|(a[j]?1<<a[j]:0),0));
+ let grade='easy';
+ function place(i,b){
+  a[i]=Math.log2(b);
+  opts[i]=0;
+  for(const j of peers[i])opts[j]&=~b;
+ }
  while(a.includes(0)){
-  const opts=ids.map(i=>a[i]?0:1022 & ~peers[i].reduce((mask,j)=>mask|(a[j]?1<<a[j]:0),0));
   if(ids.some(i=>!a[i]&&!opts[i]))return null;
   const single=ids.find(i=>opts[i]&&!(opts[i]&(opts[i]-1)));
-  if(single!==undefined){a[single]=Math.log2(opts[single]);continue}
+  if(single!==undefined){place(single,opts[single]);continue}
   let hidden;
   for(const u of units){
    for(const n of digits){
-    const places=u.filter(i=>opts[i]&(1<<n));
-    if(places.length===1){hidden=[places[0],n];break}
+    const b=1<<n, places=u.filter(i=>opts[i]&b);
+    if(places.length===1){hidden=[places[0],b];break}
    }
    if(hidden)break
   }
-  if(!hidden)return 'hard';
-  a[hidden[0]]=hidden[1];usedHidden=true;
+  if(hidden){place(...hidden);if(grade==='easy')grade='medium';continue}
+  if(eliminateLocked(opts)||eliminatePairs(opts)){grade='hard';continue}
+  return 'expert';
  }
- return usedHidden?'medium':'easy';
+ return grade;
 }
+
 function transform(puzzle,solution,rng){
  const order=()=>shuffle([0,1,2],rng).flatMap(g=>shuffle([0,1,2],rng).map(i=>g*3+i));
  const a=order(),b=order(), d=[0,...shuffle(digits,rng)], transpose=rng()<.5;
@@ -74,9 +118,11 @@ const fallbackSolution='86429375192351768471546893215784629323975146864832917548
 const fallbackPuzzles={
  easy:'064000700920510080715008902107006090039000460048020100480902007571084029000100846',
  medium:'060000000920510000005008900107006000009000400048020100000902007571084029000100006',
- hard:'060000000020510000005000900107006000009000400048020100000902007500084029000100006'
+ hard:'000090005200080070680100000308000719064000000100000000000038007407000006000050100',
+ expert:'060000000020510000005000900107006000009000400048020100000902007500084029000100006'
 };
 // Bound the retry loop without silently returning a puzzle of the wrong tier.
 function fallback(level,rng){
- return transform([...fallbackPuzzles[level]].map(Number),[...fallbackSolution].map(Number),rng);
+ const solution=level==='hard'?'741392865293586471685147923328465719564971238179823654912638547457219386836754192':fallbackSolution;
+ return transform([...fallbackPuzzles[level]].map(Number),[...solution].map(Number),rng);
 }
