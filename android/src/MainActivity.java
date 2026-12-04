@@ -60,6 +60,7 @@ public final class MainActivity extends Activity {
                     case "/sudoku/style.css": file="style.css";mime="text/css";break;
                     case "/sudoku/app.js": file="app.js";mime="text/javascript";break;
                     case "/sudoku/game.js": file="game.js";mime="text/javascript";break;
+                    case "/sudoku/stats.js": file="stats.js";mime="text/javascript";break;
                     default: return missing();
                 }
                 try {

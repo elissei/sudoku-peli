@@ -13,7 +13,8 @@ test('views, saved progress, timer, matched digits, completed keys and three str
     addEventListener(name,fn){this.events.set(name,fn)}
     focus(){}
   }
-  const names='theme home game board pad level status timer level-detail continue confirm mistakes erase active-level new confirm-new cancel-new home-button'.split(' ');
+  const names=('theme home game board pad level status timer level-detail continue confirm mistakes erase active-level new confirm-new cancel-new home-button '+
+    'stats stats-button stats-back stats-title week-range week-completed week-completed-delta week-solved week-solved-delta week-note level-rows year-title year-solved year-days year-favorite year-rows milestone milestone-text').split(' ');
   const ids=new Map(names.map(id=>[id,new Element()]));
   const html=new Element(), meta=new Element(), stored=new Map();
   ids.get('level').value='easy'; ids.get('game').hidden=true;
@@ -57,6 +58,8 @@ test('views, saved progress, timer, matched digits, completed keys and three str
   function boardKey(key){ids.get('board').events.get('keydown')({key,preventDefault(){}})}
   assert(cells[other].classes.has('bad'));assert.match(ids.get('status').textContent,/Peli päättyi/);
   assert(pad.every(k=>k.disabled));assert.equal(JSON.parse(stored.get('sudoku-fi-v1')).mistakes,3);
+  const history=JSON.parse(stored.get('sudoku-fi-history-v1'));
+  assert.equal(history.games.length,1);assert.equal(history.games[0].result,'lost');assert.equal(history.games[0].id,JSON.parse(stored.get('sudoku-fi-v1')).gameId);
   clock+=1000;tick();assert.equal(ids.get('timer').textContent,'01:02');
   ids.get('home-button').onclick();assert.equal(ids.get('continue').hidden,true);
   media.matches=true;media.changed();assert.equal(html.dataset.theme,'dark');
