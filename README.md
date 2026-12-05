@@ -1,17 +1,13 @@
 # Sudoku
 
-Suomenkielinen Sudoku-selainpeli. Viisi vaikeustasoa, kolmen virheen raja, ajastin, yötila sekä selaimeen tallentuva peli. Jokaisella luodulla pulmapohjalla on yksi ratkaisu. Peli noudattaa selaimen tummaa teemaa oletuksena, ja Yötila-painikkeen valinta muistetaan. Peli ei tarvitse palvelinta tuotannossa eikä lähetä pelitietoja verkkoon.
+Suomenkielinen sudoku selaimessa ja Androidilla. Viisi vaikeustasoa, ajastin, vaalea ja tumma teema sekä omat pelitilastot.
 
-Tilastot-näkymä näyttää tämän viikon loppuun pelatut ja ratkaistut pelit verrattuna edellisen viikon samaan hetkeen, tasokohtaiset parhaat ajat ja kymmenen viimeisimmän voiton mediaanin, kuluvan kalenterivuoden yhteenvedon sekä virheettömän äärimmäisen voiton merkkipaalun. Jokainen voitettu tai hävitty peli tallentuu kerran selaimen localStorageen (`sudoku-fi-history-v1`); kesken jätettyjä pelejä ei tilastoida. Vertailu edelliseen viikkoon näytetään vasta, kun tilastointi on ollut käynnissä koko vertailujakson.
+## Lataa Androidille
 
-Aja `npm start` ja avaa http://127.0.0.1:3000. Tarkasta pelilogiikka komennolla `npm test` (Node.js 20+; ei asennettavia riippuvuuksia).
+**[Lataa Sudoku 1.8 (APK)](https://github.com/elissei/sudoku-peli/releases/download/v1.8-android/Sudoku-Android-1.8.apk)** · Android 8.0 tai uudempi.
 
-Julkaisuun sopii tavallinen staattinen palvelu, kuten Vercel. Älä määritä rakennuskomentoa tai erillistä tuotantohakemistoa.
+1. Lataa tiedosto puhelimella ja avaa se **Lataukset**-kansiosta.
+2. Jos Android pyytää lupaa, salli asennus tälle lähteelle ja palaa asennukseen.
+3. Valitse **Asenna** tai **Päivitä**. Älä poista aiempaa Sudoku-betaasi: päivitys säilyttää pelin, tilastot ja asetukset.
 
-## Vaikeustasot
-
-- Helppo: ratkaisu löytyy täyttämällä ruutuja, joissa on vain yksi mahdollinen numero.
-- Keskitaso: lisäksi tarvitaan havainto, että tietty numero mahtuu rivillä, sarakkeessa tai 3 × 3 -alueella vain yhteen ruutuun.
-- Vaikea: tarvitaan myös lukittuja ehdokkaita tai paljaita pareja.
-- Erittäin vaikea: tarvitaan myös X-Wing- tai XY-Wing-ehdokasrajausta.
-- Äärimmäinen: edellä mainitutkaan päättelykeinot eivät yksin riitä. Pulmalla on silti täsmälleen yksi ratkaisu.
+[Pelaa selaimessa](https://elisseihilakivi.com/sudoku/)

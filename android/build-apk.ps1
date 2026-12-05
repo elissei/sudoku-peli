@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9._-]*\.apk$')]
-    [string]$OutputName = 'sudoku-1.6-test.apk',
+    [string]$OutputName = 'Sudoku-Android-1.8.apk',
     [string]$SdkRoot = (Join-Path $env:LOCALAPPDATA 'Android\Sdk'),
     [string]$JavaHome = (Join-Path $HOME '.jdks\corretto-17.0.18'),
     [string]$SigningKey = (Join-Path $env:LOCALAPPDATA 'SudokuTestSigning\debug.p12')
@@ -77,7 +77,7 @@ try {
     Invoke-Tool $aligner @('-c','-P','16','4',$signed)
     Invoke-Tool $signer @('verify','--verbose',$signed)
     $badging = @(Invoke-Tool $aapt @('dump','badging',$signed))
-    if (!($badging -match "^package: name='fi\.elissei\.sudoku' versionCode='7' versionName='1\.6'")) {
+    if (!($badging -match "^package: name='fi\.elissei\.sudoku' versionCode='9' versionName='1\.8'")) {
         throw 'APK does not contain the expected Sudoku package and version.'
     }
 

@@ -20,8 +20,10 @@ button { font-weight:700; cursor:pointer }
 button:focus-visible,select:focus-visible { outline:3px solid var(--green); outline-offset:2px }
 button:disabled { opacity:.48; cursor:default }
 .primary { background:var(--green); color:var(--on-green); border-color:var(--green) }
-.home { max-width:32rem; margin:clamp(12px,6vh,60px) auto; width:calc(100% - 14px); padding:clamp(18px,5vw,36px); border:1px solid var(--line); border-radius:22px; background:var(--panel) }
-.topline,.game-top,.game-meta { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.home { max-width:32rem; margin:clamp(6px,2vh,18px) auto; width:calc(100% - 14px) }
+.home-toolbar { display:flex; justify-content:flex-end; margin-bottom:8px }
+.home-card { padding:clamp(18px,5vw,36px); border:1px solid var(--line); border-radius:22px; background:var(--panel) }
+.game-top,.game-meta { display:flex; align-items:center; justify-content:space-between; gap:8px }
 .eyebrow { color:var(--green); font-size:.72rem; font-weight:800; letter-spacing:.15em }
 h1 { margin:.48em 0 .14em; font-size:clamp(2.15rem,9vw,3.8rem); font-weight:600; letter-spacing:-.04em; line-height:1 }
 .sub { margin:0 0 1.6rem; color:var(--secondary) }
@@ -57,6 +59,12 @@ h1 { margin:.48em 0 .14em; font-size:clamp(2.15rem,9vw,3.8rem); font-weight:600;
 .pad button { min-height:clamp(58px,16vw,76px); min-width:0; padding:0; grid-row:1; font-size:clamp(1.15rem,5vw,1.66rem); color:var(--green) }
 #status { min-height:1.65em; color:var(--secondary); font-weight:700; margin:.42rem 0 0 }
 #status[data-kind=bad] { color:var(--error) }
+#status[data-kind=won] {
+  position:fixed; z-index:5; inset-inline:12px; top:max(58px,env(safe-area-inset-top));
+  width:fit-content; max-width:32rem; margin:0 auto; padding:.7rem 1rem; text-align:center;
+  border:1px solid var(--green); border-radius:12px; background:var(--panel); color:var(--ink);
+  box-shadow:0 6px 20px #0003; pointer-events:none;
+}
 @media (max-width:375px) { .game-top button { font-size:.84rem } .level-name { font-size:.84rem } }
 /* The day board follows the reference: white cells, cool gray lines, light numerals. */
 :root[data-theme=light] body { background:var(--paper) }

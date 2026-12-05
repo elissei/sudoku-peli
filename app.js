@@ -18,7 +18,8 @@ const cells=[], keys=[], levelRows={}, yearRows={}, saveKey='sudoku-fi-v1';
 const levelNames={easy:'Helppo', medium:'Keskitaso', hard:'Vaikea', expert:'Erittäin vaikea', extreme:'Äärimmäinen'};
 const levelNotes={easy:'Etsi ruudut, joihin sopii vain yksi numero.',medium:'Etsi myös numeron ainoa paikka riviltä, sarakkeesta tai alueelta.',hard:'Rajaa vaihtoehtoja myös ruuturyhmien avulla.',expert:'Ratkaisu vaatii pidemmälle vietyä ehdokkaiden rajaamista.',extreme:'Vaativatkin ehdokkaiden rajaukset voivat pysähtyä. Ratkaisuja on silti vain yksi.'};
 let puzzle,solution,values,selected=0,activeLevel,mistakes=0,screen='home';
-let elapsedMs=0,runningSince=null,gameId=null,endedAt=null;
+let elapsedMs=0,runningSince=null,gameId=null,endedAt=null,winReturn=null;
+const winNoticeMs=3000;
 const storage=()=>{try{return localStorage}catch{return null}};
 const newId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
 
@@ -89,10 +90,22 @@ function renderStats(){
  $('milestone').classList.toggle('achieved',!!view.milestone);
  $('milestone-text').textContent=view.milestone?'Saavutettu '+formatDate(view.milestone.finishedAt)+'.':'Ei vielä saavutettu. Voita äärimmäinen peli ilman yhtään virhettä.';
 }
+function cancelWinReturn(){if(winReturn!==null){clearTimeout(winReturn);winReturn=null}}
+function showWin(){
+ cancelWinReturn();
+ announce('Läpäisit tason '+levelNames[activeLevel]+'! Aika '+formatDuration(elapsedMs)+'.','won');
+ const finishedId=gameId;
+ winReturn=setTimeout(()=>{
+  winReturn=null;
+  if(screen==='game'&&gameId===finishedId&&gameState()==='won')showHome();
+ },winNoticeMs);
+}
 function showHome(focusId='new'){
+ cancelWinReturn();
  pauseClock();save();screen='home';game.hidden=true;stats.hidden=true;home.hidden=false;$('confirm').hidden=true;renderHome();$(focusId).focus();
 }
 function showStats(){
+ cancelWinReturn();
  pauseClock();screen='stats';home.hidden=true;game.hidden=true;stats.hidden=false;renderStats();$('stats-title').focus();
 }
 function showGame(){
@@ -100,6 +113,7 @@ function showGame(){
  const state=gameState();announce(state==='won'?'Ratkaistu!':state==='lost'?'Kolme virhettä. Peli päättyi.':'',state==='lost'?'bad':'');
 }
 function start(){
+ cancelWinReturn();
  pauseClock();activeLevel=level.value;({puzzle,solution}=generate(activeLevel));
  values=[...puzzle];mistakes=0;elapsedMs=0;selected=Math.max(0,puzzle.indexOf(0));gameId=newId();endedAt=null;
  showGame();save();
@@ -117,7 +131,7 @@ function input(n){
  if(state!=='active'){pauseClock();endedAt=Date.now()}
  renderBoard();save();if(state!=='active')recordFinished();
  if(state==='lost')announce('Kolme virhettä. Peli päättyi.','bad');
- else if(state==='won')announce('Ratkaistu! Hienosti tehty.');
+ else if(state==='won')showWin();
  else if(wrong)announce('Väärä numero. '+(3-mistakes===1?'Yksi virhe jäljellä.':'Kaksi virhettä jäljellä.'),'bad');
  else announce();
 }

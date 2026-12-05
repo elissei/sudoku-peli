@@ -76,7 +76,7 @@ test('Tilastot screen: navigation, week comparison, recording, reload dedupe and
   assert.equal($('continue').hidden,false,'continue still offered after Tilastot');
 
   $('continue').onclick();pad[4].onclick();
-  assert.match($('status').textContent,/Ratkaistu/);
+  assert.match($('status').textContent,/Aika 01:15/);
   const won=history().games.find(g=>g.id==='g-easy');
   assert.deepEqual(won,{id:'g-easy',level:'easy',result:'won',finishedAt:NOW,elapsedMs:75000,mistakes:0});
   assert.equal(JSON.parse(stored.get('sudoku-fi-v1')).endedAt,NOW);

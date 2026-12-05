@@ -6,7 +6,9 @@
 </head>
 <body><main>
   <section id="home" class="home" aria-labelledby="home-title">
-    <div class="topline"><span class="eyebrow">NUMEROPELI</span><button id="theme" type="button" aria-pressed="false">Yötila</button></div>
+    <div class="home-toolbar"><button id="theme" type="button" aria-pressed="false">Vaihda teema</button></div>
+    <div class="home-card">
+    <span class="eyebrow">NUMEROPELI</span>
     <h1 id="home-title">Sudoku</h1>
     <p class="sub">Täytä lauta numeroilla 1–9. Kolme virhettä päättää pelin.</p>
     <label for="level">Vaikeustaso</label>
@@ -16,6 +18,7 @@
     <div id="confirm" class="confirm" hidden>
       <p>Uusi peli korvaa kesken olevan pelin.</p>
       <div class="home-actions"><button class="primary" id="confirm-new" type="button">Aloita uusi peli</button><button id="cancel-new" type="button">Peruuta</button></div>
+    </div>
     </div>
   </section>
   <section id="game" class="game" aria-label="Sudokupeli" hidden>

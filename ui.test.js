@@ -25,12 +25,16 @@ test('views, saved progress, timer, matched digits, completed keys and three str
   preset[lastEight]=preset[other]=0;
   for(const n of [1,2,3])preset[solution.indexOf(n)]=0;
   stored.set('sudoku-fi-v1',JSON.stringify({puzzle:preset,solution,values:preset,level:'easy',elapsedMs:61000,mistakes:0}));
-  let clock=5000,tick;
+  let clock=5000,tick,timeoutId=0;
+  const pending=new Map();
   const documentEvents=new Map();
   globalThis.document={hidden:false,documentElement:html,getElementById:id=>ids.get(id),querySelector:()=>meta,createElement:()=>new Element(),addEventListener:(name,fn)=>documentEvents.set(name,fn)};
   globalThis.window={addEventListener(){}};
   Object.defineProperty(globalThis,'performance',{value:{now:()=>clock},configurable:true});
   globalThis.setInterval=fn=>{tick=fn};
+  globalThis.setTimeout=(fn,ms)=>{pending.set(++timeoutId,{fn,at:clock+ms});return timeoutId};
+  globalThis.clearTimeout=id=>pending.delete(id);
+  function advance(ms){clock+=ms;for(const [id,t] of pending)if(t.at<=clock){pending.delete(id);t.fn()}}
   globalThis.localStorage={getItem:k=>stored.get(k)??null,setItem:(k,v)=>stored.set(k,v)};
   globalThis.matchMedia=()=>media;
   await import('./app.js');
@@ -57,6 +61,7 @@ test('views, saved progress, timer, matched digits, completed keys and three str
   for(let n=1;n<=3;n++) boardKey(String(n));
   function boardKey(key){ids.get('board').events.get('keydown')({key,preventDefault(){}})}
   assert(cells[other].classes.has('bad'));assert.match(ids.get('status').textContent,/Peli päättyi/);
+  assert.equal(pending.size,0);
   assert(pad.every(k=>k.disabled));assert.equal(JSON.parse(stored.get('sudoku-fi-v1')).mistakes,3);
   const history=JSON.parse(stored.get('sudoku-fi-history-v1'));
   assert.equal(history.games.length,1);assert.equal(history.games[0].result,'lost');assert.equal(history.games[0].id,JSON.parse(stored.get('sudoku-fi-v1')).gameId);
@@ -66,4 +71,18 @@ test('views, saved progress, timer, matched digits, completed keys and three str
   ids.get('theme').onclick();assert.equal(stored.get('sudoku-theme'),'light');
   ids.get('level').value='extreme';ids.get('new').onclick();
   assert.equal(ids.get('active-level').textContent,'Äärimmäinen');assert.equal(ids.get('timer').textContent,'00:00');
+  const solve=()=>{const {puzzle,solution}=JSON.parse(stored.get('sudoku-fi-v1'));
+    puzzle.forEach((value,i)=>{if(!value){cells[i].events.get('click')();pad[solution[i]-1].onclick()}});};
+  clock+=5000;solve();
+  assert.equal(ids.get('status').textContent,'Läpäisit tason Äärimmäinen! Aika 00:05.');
+  assert.equal(ids.get('status').dataset.kind,'won');assert.equal(pending.size,1);
+  assert.equal(JSON.parse(stored.get('sudoku-fi-history-v1')).games.filter(x=>x.result==='won').length,1);
+  advance(2999);tick();assert.equal(ids.get('game').hidden,false);assert.equal(ids.get('timer').textContent,'00:05');
+  advance(1);assert.equal(ids.get('game').hidden,true);assert.equal(ids.get('home').hidden,false);
+  assert.equal(ids.get('continue').hidden,true);
+  ids.get('level').value='easy';ids.get('new').onclick();solve();
+  assert.equal(pending.size,1);
+  ids.get('home-button').onclick();assert.equal(pending.size,0);
+  ids.get('new').onclick();advance(3001);assert.equal(ids.get('game').hidden,false);
+  assert.equal(ids.get('status').textContent,'');
 });
